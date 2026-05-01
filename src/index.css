@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Georgia", serif;
+  
+  --color-brand-blue: #0a192f;
+  --color-brand-gold: #c5a059;
+  --color-brand-accent: #f4f5f7;
+  --color-brand-sidebar: #ffffff;
+
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+}
+
+@layer utilities {
+  .animate-spin-slow {
+    animation: spin-slow 12s linear infinite;
+  }
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+}
+
+@layer base {
+  body {
+    @apply font-sans text-[#1a2a40] antialiased bg-brand-accent;
+  }
+  
+  h1, h2, h3, h4 {
+    @apply font-serif;
+  }
+}
